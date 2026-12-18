@@ -2,11 +2,10 @@
 
 set -euo pipefail
 
-compat_setting=${CONTROLLER_GEN_GODEBUG:-gotypesalias=0}
+compat_setting=${CONTROLLER_GEN_GODEBUG:-}
 current_godebug=${GODEBUG:-}
 
-# Preserve any caller-supplied GODEBUG settings while forcing controller-gen's
-# go/types alias behavior back to the pre-Go-1.26 mode by default.
+# Only apply explicit overrides. Go 1.27 rejects the old gotypesalias=0 default.
 if [[ -n "${compat_setting}" ]]; then
 	setting_name=${compat_setting%%=*}
 	if [[ ",${current_godebug}," != *",${setting_name}="* ]]; then
