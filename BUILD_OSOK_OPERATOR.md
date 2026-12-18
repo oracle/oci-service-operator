@@ -4,7 +4,7 @@
 
 ### Prerequisites
 
-* Go 1.25
+* Go 1.27.5 or later
 * Docker
 * Operator SDK for bundle and OLM workflows
 
