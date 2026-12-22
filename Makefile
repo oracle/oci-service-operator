@@ -526,7 +526,6 @@ deploy: manifests kustomize ## Deploy controller to the K8s cluster specified in
 undeploy: ## Undeploy controller from the K8s cluster specified in ~/.kube/config.
 	$(KUSTOMIZE) build config/default | kubectl delete -f -
 
-CONTROLLER_GEN_GODEBUG ?= gotypesalias=0
 CONTROLLER_GEN_RUNNER ?= $(shell pwd)/hack/with-controller-gen-godebug.sh
 CONTROLLER_GEN = $(shell pwd)/bin/controller-gen
 controller-gen: ## Download controller-gen locally if necessary.
